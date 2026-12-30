@@ -18,40 +18,19 @@
     ];
 
     forAllSystems = lib.genAttrs systems;
+
+    version = self.shortRev or self.dirtyShortRev or "dirty";
   in {
     packages = forAllSystems (system: let
       pkgs = import nixpkgs {inherit system;};
-    in rec {
-      acme-eab = pkgs.buildGoLatestModule {
-        pname = "acme-eab";
-        version = self.shortRev or self.dirtyShortRev or "dirty";
-
-        src = ./.;
-        vendorHash = "sha256-gMwKX6rwKia4+hhbMJrJLhXidT47JGsd0//fyBemRVA=";
-
-        subPackages = ["cmd/acme-eab"];
-
-        env.CGO_ENABLED = 0;
-
-        ldflags = [
-          "-s"
-          "-w"
-        ];
-
-        meta = {
-          description = "Manage Smallstep ACME External Account Binding credentials in the Step CA database";
-          homepage = "https://github.com/attilaolah/acme-eab";
-          license = lib.licenses.mit;
-          mainProgram = "acme-eab";
-          sourceProvenance = [lib.sourceTypes.fromSource];
-        };
-      };
-
+      acme-eab = pkgs.callPackage ./package.nix {inherit version;};
+    in {
+      inherit acme-eab;
       default = acme-eab;
     });
 
-    overlays.default = _final: prev: {
-      acme-eab = self.packages.${prev.stdenv.hostPlatform.system}.acme-eab;
+    overlays.default = final: _prev: {
+      acme-eab = final.callPackage ./package.nix {inherit version;};
     };
 
     devShells = forAllSystems (system: let
