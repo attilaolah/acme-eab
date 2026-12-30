@@ -22,7 +22,7 @@
     packages = forAllSystems (system: let
       pkgs = import nixpkgs {inherit system;};
     in rec {
-      acme-eab = pkgs.buildGoModule {
+      acme-eab = pkgs.buildGoLatestModule {
         pname = "acme-eab";
         version = self.shortRev or self.dirtyShortRev or "dirty";
 
