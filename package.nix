@@ -8,7 +8,7 @@ buildGoLatestModule {
   inherit version;
 
   src = ./.;
-  vendorHash = "sha256-gMwKX6rwKia4+hhbMJrJLhXidT47JGsd0//fyBemRVA=";
+  vendorHash = "sha256-SfOzelFFeAoKHriukJe6eXAoodn6FrcOYLqjWBJO6Uo=";
 
   subPackages = ["cmd/acme-eab"];
 
