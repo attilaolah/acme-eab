@@ -42,6 +42,8 @@ go test ./...
 nix build
 ```
 
+`nix build` produces a stripped `CGO_ENABLED=0` binary (statically linked on Linux; Darwin binaries still link against `libSystem`).
+
 ## Vibe coded
 
 Yes this is entirely vibe-coded. You have been warned.

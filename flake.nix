@@ -1,7 +1,7 @@
 {
   description = "Smallstep ACME EAB helper";
 
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs";
 
   outputs = {
     self,
@@ -18,29 +18,20 @@
     ];
 
     forAllSystems = lib.genAttrs systems;
+
+    version = self.shortRev or self.dirtyShortRev or "dirty";
   in {
     packages = forAllSystems (system: let
       pkgs = import nixpkgs {inherit system;};
-    in rec {
-      acme-eab = pkgs.buildGoModule {
-        pname = "acme-eab";
-        version = self.shortRev or self.dirtyShortRev or "dirty";
-
-        src = ./.;
-        vendorHash = "sha256-gMwKX6rwKia4+hhbMJrJLhXidT47JGsd0//fyBemRVA=";
-
-        subPackages = ["cmd/acme-eab"];
-
-        meta = {
-          description = "Manage Smallstep ACME External Account Binding credentials in the Step CA database";
-          homepage = "https://github.com/attilaolah/acme-eab";
-          license = lib.licenses.mit;
-          mainProgram = "acme-eab";
-        };
-      };
-
+      acme-eab = pkgs.callPackage ./package.nix {inherit version;};
+    in {
+      inherit acme-eab;
       default = acme-eab;
     });
+
+    overlays.default = final: _prev: {
+      acme-eab = final.callPackage ./package.nix {inherit version;};
+    };
 
     devShells = forAllSystems (system: let
       pkgs = import nixpkgs {inherit system;};
