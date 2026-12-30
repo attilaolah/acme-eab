@@ -36,6 +36,7 @@
           homepage = "https://github.com/attilaolah/acme-eab";
           license = lib.licenses.mit;
           mainProgram = "acme-eab";
+          sourceProvenance = [lib.sourceTypes.fromSource];
         };
       };
 
