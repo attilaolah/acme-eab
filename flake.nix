@@ -43,6 +43,10 @@
       default = acme-eab;
     });
 
+    overlays.default = _final: prev: {
+      acme-eab = self.packages.${prev.stdenv.hostPlatform.system}.acme-eab;
+    };
+
     devShells = forAllSystems (system: let
       pkgs = import nixpkgs {inherit system;};
     in {
