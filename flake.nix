@@ -31,6 +31,8 @@
 
         subPackages = ["cmd/acme-eab"];
 
+        env.CGO_ENABLED = 0;
+
         meta = {
           description = "Manage Smallstep ACME External Account Binding credentials in the Step CA database";
           homepage = "https://github.com/attilaolah/acme-eab";
